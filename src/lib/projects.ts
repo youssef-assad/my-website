@@ -17,7 +17,8 @@ export const projects: Project[] = [
   {
     id: "content-moderation",
     name: "Content Moderation",
-    tagline: "Kafka-orchestrated moderation for text, images, audio and video.",
+    tagline:
+      "Automatically catches harmful posts (text, photos, voice and video) before anyone sees them.",
     description:
       "An event-driven pipeline that moderates every post by fanning it out over Kafka to specialised ML services — a safety LLM for text, vision classifiers for images, Whisper plus sound-event detection for audio, and keyframe analysis for video — then folds the results into one fail-safe recommendation. Stateless workers, retries with dead-letter recovery, and a worst-signal-wins verdict.",
     stack: [
@@ -44,7 +45,8 @@ export const projects: Project[] = [
   {
     id: "trendpoll",
     name: "TrendPoll",
-    tagline: "AI-curated US news with built-in civic voting.",
+    tagline:
+      "A news site where AI picks and summarizes the top US stories, and readers vote on them.",
     description:
       "Full-stack platform that ingests US-only news, ranks and summarizes stories with a locally-served Mistral 7B via Ollama, and lets readers register opinions on a per-story civic poll. Streams updates to the client over SSE.",
     stack: [
@@ -72,7 +74,8 @@ export const projects: Project[] = [
   {
     id: "primesay-ai",
     name: "Primesay AI",
-    tagline: "Self-hosted voice studio bundling four TTS engines and Whisper.",
+    tagline:
+      "Turns text into natural-sounding speech, transcribes audio, and can clone a voice.",
     description:
       "An internal voice studio that puts four text-to-speech engines (Edge TTS, XTTS, Chatterbox, Kokoro), Whisper speech-to-text, and voice cloning behind a single UI. Lazy-loaded GPU models with explicit VRAM management between engines.",
     stack: ["FastAPI", "Python", "React", "Vite", "PyTorch", "Whisper", "Docker"],
@@ -91,7 +94,8 @@ export const projects: Project[] = [
   {
     id: "primesay-translation",
     name: "Primesay Translation",
-    tagline: "Self-hosted translation API on Hy-MT2, served with vLLM.",
+    tagline:
+      "Instantly translates messages into 24 languages, keeping emojis, hashtags and links intact.",
     description:
       "An internal Primesay translation service handling 24 languages with GPU-accelerated inference. Built around Tencent's Hy-MT2-1.8B (Apache-2.0) and served with vLLM's continuous batching: 11.6× the throughput under 16 concurrent users with no quality regression (COMET 87.88 vs 87.87 on FLORES-200). Preserves emojis, @mentions, hashtags, and URLs, and a benchmark-found fix stops long texts from being silently truncated.",
     stack: [
