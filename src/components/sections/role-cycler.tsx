@@ -110,12 +110,12 @@ export function RoleCycler({ className }: Props) {
       <span
         ref={slotARef}
         aria-hidden="true"
-        className="absolute inset-0 inline-flex items-center whitespace-nowrap will-change-transform"
+        className="absolute inset-0 inline-flex items-center justify-center whitespace-nowrap will-change-transform lg:justify-start"
       />
       <span
         ref={slotBRef}
         aria-hidden="true"
-        className="absolute inset-0 inline-flex items-center whitespace-nowrap will-change-transform"
+        className="absolute inset-0 inline-flex items-center justify-center whitespace-nowrap will-change-transform lg:justify-start"
       />
     </div>
   );

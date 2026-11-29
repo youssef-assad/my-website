@@ -7,7 +7,7 @@ import { useRef } from "react";
 
 import { RoleCycler } from "@/components/sections/role-cycler";
 
-const NAME = "Youssef";
+const NAME = "Youssef Assad";
 
 export function Hero() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -121,13 +121,17 @@ export function Hero() {
             ref={nameRef}
             className="font-display text-7xl font-medium leading-[0.9] tracking-tight lg:text-8xl xl:text-9xl"
           >
-            {NAME.split("").map((char, i) => (
-              <span
-                key={i}
-                className="letter inline-block will-change-transform"
-                style={{ willChange: "transform, opacity, filter" }}
-              >
-                {char}
+            {NAME.split(" ").map((word) => (
+              <span key={word} className="block whitespace-nowrap">
+                {word.split("").map((char, i) => (
+                  <span
+                    key={i}
+                    className="letter inline-block will-change-transform"
+                    style={{ willChange: "transform, opacity, filter" }}
+                  >
+                    {char}
+                  </span>
+                ))}
               </span>
             ))}
           </h1>
@@ -156,7 +160,7 @@ export function Hero() {
           playsInline
         />
 
-        <div className="flex flex-col items-center text-center lg:items-start lg:pl-10 lg:text-left">
+        <div className="flex w-full flex-col items-center text-center lg:items-start lg:pl-10 lg:text-left">
           <p
             ref={rightEyebrowRef}
             className="mb-3 text-[10px] uppercase tracking-[0.25em] text-foreground/50"
