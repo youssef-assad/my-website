@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
 import { RoleCycler } from "@/components/sections/role-cycler";
@@ -17,6 +17,7 @@ export function Hero() {
   const leftEyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const rightEyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
 
   useGSAP(
@@ -31,6 +32,7 @@ export function Hero() {
         leftEyebrowRef.current,
         rightEyebrowRef.current,
         titleRef.current,
+        ctaRef.current,
         scrollIndicatorRef.current,
       ];
 
@@ -51,6 +53,7 @@ export function Hero() {
         y: 10,
       });
       gsap.set(titleRef.current, { opacity: 0, x: 40 });
+      gsap.set(ctaRef.current, { opacity: 0, y: 16 });
       gsap.set(scrollIndicatorRef.current, { opacity: 0, y: 10 });
 
       const tl = gsap.timeline({
@@ -90,6 +93,7 @@ export function Hero() {
       );
 
       tl.to(titleRef.current, { opacity: 1, x: 0, duration: 0.7 }, 0.9);
+      tl.to(ctaRef.current, { opacity: 1, y: 0, duration: 0.7 }, 1.2);
 
       tl.to(
         scrollIndicatorRef.current,
@@ -169,6 +173,30 @@ export function Hero() {
           </p>
           <div ref={titleRef} className="w-full will-change-transform">
             <RoleCycler className="w-full font-display text-4xl font-medium tracking-tight lg:text-5xl xl:text-6xl" />
+          </div>
+          <div
+            ref={ctaRef}
+            className="mt-6 flex max-w-sm flex-col items-center gap-6 lg:items-start"
+          >
+            <p className="text-base leading-relaxed text-foreground/70">
+              I build websites and AI tools that help businesses work faster.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              >
+                Contact me
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
+              <span className="inline-flex items-center gap-2 text-xs text-foreground/60">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                Available for work
+              </span>
+            </div>
           </div>
         </div>
       </div>
